@@ -267,7 +267,7 @@ document.getElementById("analyze-form")
           data.riskLevel +
           " Risk</h3>";
       
-      document.getElementById("details").textContent =
+      document.getElementById("detailsSection").textContent =
           data.details;
       
         const results = document.getElementById("results");
@@ -283,7 +283,18 @@ document.getElementById("analyze-form")
 
       document.getElementById("moreInfoBtn").style.display = "block";
 
-      document
+      
+
+      
+    } catch(error) {
+
+        document.getElementById("results")
+            .textContent =
+                "Error contacting backend: "
+                + error.message;
+    }
+      });
+  document
       .getElementById("moreInfoBtn")
       .addEventListener("click", function() {
       
@@ -307,17 +318,6 @@ document.getElementById("analyze-form")
                   "More Info";
           }
       });
-
-      
-    } catch(error) {
-
-        document.getElementById("results")
-            .textContent =
-                "Error contacting backend: "
-                + error.message;
-    }
-      });
-
 </script>
 </body>
 </html>
