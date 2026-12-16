@@ -244,12 +244,6 @@ document.getElementById("analyze-form")
 
         const data =
             await response.json();
-
-        document.getElementById("results").textContent =
-            "Risk Level: " + data.riskLevel +
-            "\nScore: " + data.score +
-            "\n\n" +
-            data.details;
       
       document.getElementById("scoreBox").innerHTML =
           "<p>Risk Assessment Score</p><h3>" +
