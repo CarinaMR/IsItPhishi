@@ -209,6 +209,11 @@
     </form>
 
     <p class="message" id="message" role="status" aria-live="polite"></p>
+    
+    <div id="scoreBox"></div>
+    <div id="riskBox"></div>
+    <div id="details"></div>
+    
   </main>
 
   <script>
@@ -240,9 +245,24 @@ document.getElementById("analyze-form")
         const data =
             await response.json();
 
-        document.getElementById("results")
-            .textContent = document.getElementById("results").textContent="Risk Level: "
-          + data.riskLevel + "\nScore:" + data.score + "\n\n" + data.detials;
+        document.getElementById("results").textContent =
+            "Risk Level: " + data.riskLevel +
+            "\nScore: " + data.score +
+            "\n\n" +
+            data.details;
+      
+      document.getElementById("scoreBox").innerHTML =
+          "<h3>Risk Assessment Score</h3><h1>" +
+          data.score +
+          "/100</h1>";
+      
+      document.getElementById("riskBox").innerHTML =
+          "<h3>Threat Level</h3><h1>" +
+          data.riskLevel +
+          " Risk</h1>";
+      
+      document.getElementById("details").textContent =
+          data.details;
       
         const results = document.getElementById("results");
        
