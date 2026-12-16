@@ -137,6 +137,7 @@
     .message:empty {
       display: none;
     }
+    
 
     @media (max-width: 600px) {
       body {
@@ -186,13 +187,6 @@
         </p>
       </div>
     </section>
-
-    <!-- <div class="container">
-      <p>
-        How it works: Paste your link and click analyze. Our program will take care of the hard work and provide your with a risk score and risk level
-        Additional you can select more info to see the breakdown of how the link was scored and what malicious actors were found.
-      </p>
-    </div> -->
       
     <form id="analyze-form">
       <label for="link">Link to check</label>
@@ -276,6 +270,17 @@ document.getElementById("analyze-form")
           "<p>Threat Level</p><h3>" +
           data.riskLevel +
           " Risk</h3>";
+
+      const formattedDetails =
+        data.details
+            .replace("URL Findings:", "\n\nURL Findings:\n")
+            .replace("Domain Findings:", "\n\nDomain Findings:\n")
+            .replace("Network:", "\n\nNetwork:\n")
+            .replace("Web Content:", "\n\nWeb Content:\n");
+    
+    document.getElementById(
+        "detailsSection"
+    ).textContent = formattedDetails;
       
       document.getElementById("detailsSection").textContent =
           data.details;
