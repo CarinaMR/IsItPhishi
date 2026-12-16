@@ -206,14 +206,26 @@
       >
       <button type="submit">Analyze</button>
       <pre id="results"></pre>
+
     </form>
 
     <p class="message" id="message" role="status" aria-live="polite"></p>
     
     <div id="scoreBox"></div>
-    <div id="riskBox"></div>
-    <div id="details"></div>
     
+    <div id="riskBox"></div>
+
+    <button
+          id="moreInfoBtn"
+          style="display:none;">
+          More Info
+      </button>
+      
+      <div
+          id="detailsSection"
+          style="display:none;">
+      </div>
+      
   </main>
 
   <script>
@@ -268,6 +280,34 @@ document.getElementById("analyze-form")
              
             else
             results.style.color = "#ff4444";
+
+      document.getElementById("moreInfoBtn").style.display = "block";
+
+      document
+      .getElementById("moreInfoBtn")
+      .addEventListener("click", function() {
+      
+          const details =
+              document.getElementById(
+                  "detailsSection"
+              );
+      
+          if(details.style.display === "none") {
+      
+              details.style.display = "block";
+      
+              this.textContent =
+                  "Hide Info";
+      
+          } else {
+      
+              details.style.display = "none";
+      
+              this.textContent =
+                  "More Info";
+          }
+      });
+
       
     } catch(error) {
 
