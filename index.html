@@ -238,6 +238,16 @@ document.getElementById("analyze-form")
     const url =
         document.getElementById("urlInput").value;
 
+    let normalizedUrl = url.trim();
+    
+    if(
+        !normalizedUrl.startsWith("http://") &&
+        !normalizedUrl.startsWith("https://")
+    ){
+        normalizedUrl =
+            "https://" + normalizedUrl;
+    }
+      
     try {
 
         const response =
@@ -249,7 +259,7 @@ document.getElementById("analyze-form")
                         "Content-Type": "application/json"
                     },
                     body: JSON.stringify({
-                        url: url
+                        url: normalizedUrl
                     })
                 }
             );
